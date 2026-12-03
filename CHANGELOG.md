@@ -1,5 +1,16 @@
 # Changelog
 
+## [v0.4.1] - 2026-12-03
+
+- **why:** Rule 10 requires kebab-case file names, but the verify script reference used snake_case
+- **model:** kompis/qwen3.8-flash-next-iq3_s
+- **tags:** docs, naming, rules
+
+### Fixed
+
+- Renamed the `scripts/verify_codebase_sync.sh` reference to `scripts/verify-codebase-sync.sh` in `AGENTS.md` and `.opencode/agents/vibe.md`
+- Naming now matches Rule 10 and the existing kebab-case scripts in `scripts/`
+
 ## [v0.4.0] - 2026-11-12
 
 - **why:** Agents need time-gated deadlines, and the sorting rule broke on UTF-8 locales
