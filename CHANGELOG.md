@@ -1,5 +1,16 @@
 # Changelog
 
+## [v0.4.2] - 2026-12-07
+
+- **why:** The agent checked plain language only after writing; the rule now also guides how it writes
+- **model:** kompis/qwen3.8-flash-next-unsloth-ud-iq3_xxs
+- **tags:** docs, agent, tone
+
+### Changed
+
+- Added "Use clear language." to the Tone & Brevity rule in `.opencode/agents/vibe.md`
+- Responses now favor plain words while writing, not only in the post-write compliance check
+
 ## [v0.4.1] - 2026-12-03
 
 - **why:** Rule 10 requires kebab-case file names, but the verify script reference used snake_case
