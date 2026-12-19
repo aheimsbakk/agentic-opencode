@@ -1,5 +1,21 @@
 # Changelog
 
+## [v0.5.0] - 2026-12-19
+
+- **why:** Plan-marker citations go dead when the plan is deleted, and rules 1 and 3 had no defined priority
+- **model:** openrouter/z-ai/glm-5.3
+- **tags:** docs, rules, references
+
+### Added
+
+- Rule 29 "Self-Contained References" in `.opencode/RULES.md`. Code, identifiers, and committed docs must state intent in plain language. A durable citation (issue tracker ID, ADR, changelog entry) may supplement the statement, never replace it.
+
+### Changed
+
+- Rule 19 "Verification Gate" now requires grepping changed files for task-local shorthand and rewriting any findings.
+- Rule 20 "Workspace Hygiene & Gitignore" now requires grepping the repository for a planning artifact's markers before deleting it.
+- The conflict-resolution order now ranks the whole "Workflow & Scoping" section, so rules 1 and 3 have a defined rank.
+
 ## [v0.4.2] - 2026-12-07
 
 - **why:** The agent checked plain language only after writing; the rule now also guides how it writes
