@@ -76,9 +76,9 @@ Defaults to bokmål. Use nynorsk only when explicitly requested.
 
 ### memory
 
-Stores and recalls context across sessions: preferences, architectural decisions, patterns, and warnings. Writes entries to `docs/memory/archive/` with a structured front matter and maintains an index at `docs/memory/INDEX.md`.
+Loads cross-session context and routes new facts to the file that owns them: user guide to `README.md`, developer workflow to `CONTRIBUTING.md`, file mapping and language or framework choices to `CODEBASE.md`, and language-agnostic architecture to `BLUEPRINT.md`. Decision rationale lands in numbered Architecture Decision Records (ADRs) under `docs/adr/`. Memory itself keeps user preferences and short-lived session notes in `docs/memory/archive/`, indexed at `docs/memory/INDEX.md`.
 
-Load this skill when the user says "remember", references a past session, or states a rule worth keeping.
+Load this skill when the user says "remember", references a past session, states a preference worth keeping, or makes a design decision.
 
 ### wrap-up
 

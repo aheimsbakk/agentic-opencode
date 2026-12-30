@@ -1,5 +1,24 @@
 # Changelog
 
+## [v0.6.0] - 2026-12-30
+
+- **why:** The memory skill saved facts that belonged in `README.md`, `CODEBASE.md`, or `CONTRIBUTING.md`, and gave decision rationale no permanent home
+- **model:** kompis/qwen3.8-flash-next-unsloth-ud-q3_k_xl
+- **tags:** memory, adr, docs, routing
+
+### Added
+
+- "Where facts belong" routing table in `.opencode/skills/memory/SKILL.md` sends each new fact to `README.md`, `CONTRIBUTING.md`, `CODEBASE.md`, `BLUEPRINT.md`, or an ADR; the nearest document wins when unsure.
+- ADR support: numbered records in `docs/adr/NNNN-<slug>.md` with Context, Decision, Alternatives, and Consequences sections, an index in `docs/adr/README.md`, and a two-way supersede flow. The bar: reversing the choice later would cost real work.
+- Category mapping for transient entries: `warning` for a footgun, `pattern` for a workaround, `fact` for unfinished state.
+
+### Changed
+
+- Memory now stores only user preferences and transient context in `docs/memory/`. Transient entries require `expires`; the `decision` category moved to ADRs.
+- Load and lookup steps read `docs/adr/README.md` and grep `docs/adr/*.md`, so past decisions surface at session start and mid-session.
+- The skill treats template files (`AGENTS.md`, `opencode.json`, `.opencode/**`) as read-only because `update.sh` re-downloads them on every run.
+- The memory description in `README.md` now reflects the routing behavior and ADR storage.
+
 ## [v0.5.0] - 2026-12-19
 
 - **why:** Plan-marker citations go dead when the plan is deleted, and rules 1 and 3 had no defined priority
